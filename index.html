@@ -45,9 +45,10 @@ button,input,select{font:inherit;color:inherit}
 .btn:active{transform:scale(.97)}
 .btn[disabled]{opacity:.5;cursor:not-allowed}
 /* header */
-header{position:sticky;top:0;z-index:50;background:rgba(245,236,221,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:50;border-bottom:1px solid var(--line)}
+header::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(245,236,221,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .bar{display:flex;align-items:center;gap:var(--s3);min-height:64px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 1.15rem var(--serif);white-space:nowrap}
+.logo{display:flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;font:600 1.15rem var(--serif);white-space:nowrap}
 .coin{width:36px;height:36px;border-radius:50%;background:var(--burg);color:var(--cream);display:grid;place-items:center}
 .coin svg{width:20px;height:20px}
 .status{display:flex;align-items:center;gap:8px;color:var(--muted);margin-right:auto}
@@ -260,9 +261,7 @@ footer{background:var(--ink);color:var(--cream);padding:clamp(48px,7vw,96px) 0 v
 .rv-on .rv.in{opacity:1;transform:none}
 /* responsive */
 @media (max-width:1024px){
- .mgrid{grid-template-columns:repeat(2,1fr)}
- .mgrid.all .item.feat{grid-row:span 1}
- .feat .ph{min-height:0;aspect-ratio:4/5}
+ .mgrid{grid-template-columns:repeat(3,1fr)}
  .pk{grid-template-columns:repeat(2,1fr)}
  .f-grid{grid-template-columns:1fr 1fr}
  .status span.long{display:none}
@@ -271,18 +270,24 @@ footer{background:var(--ink);color:var(--cream);padding:clamp(48px,7vw,96px) 0 v
  .burger{display:block}
  .bar{gap:12px}
  .status{margin-right:auto}
- nav{position:fixed;inset:64px 0 0;background:var(--cream);padding:var(--s3) var(--pad);transform:translateX(100%);visibility:hidden;transition:transform .35s var(--ease),visibility .35s;z-index:40}
+ nav{position:fixed;inset:65px 0 0;background:var(--cream);padding:var(--s3) var(--pad) calc(var(--s3) + env(safe-area-inset-bottom,0px));overflow-y:auto;overscroll-behavior:contain;transform:translateX(100%);visibility:hidden;transition:transform .35s var(--ease),visibility .35s;z-index:40}
  nav.open{transform:none;visibility:visible}
  nav ul{flex-direction:column;gap:0}
  nav a{display:block;padding:18px 0;font:300 2.2rem var(--serif);background:none;border-bottom:1px solid var(--line)}
  .hero-bot,.brand-h,.c-grid{grid-template-columns:1fr}
  .hero-cta{justify-content:flex-start}
+ .ticker ul{display:grid;grid-template-columns:1fr 1fr}
  .story h2,.s-img1,.s-txt,.s-img2,.quote,.minis,.rev-img{grid-column:1/13;grid-row:auto}
- .s-img1{max-width:320px}.s-img2{max-width:220px;margin-left:auto}
+ .s-img1{max-width:320px}.s-img2{width:min(220px,100%);margin-left:auto}
  .rev-img{max-width:300px}
  .facts{grid-template-columns:1fr}
  .facts li{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:12px}
  .minis{grid-template-columns:1fr;gap:var(--s3)}
+}
+@media (max-width:700px){
+ .mgrid{grid-template-columns:repeat(2,1fr)}
+ .mgrid.all .item.feat{grid-row:span 1}
+ .feat .ph{min-height:0;aspect-ratio:1}
 }
 @media (max-width:560px){
  .status{font-size:11px}
@@ -294,8 +299,9 @@ footer{background:var(--ink);color:var(--cream);padding:clamp(48px,7vw,96px) 0 v
  h1 .l2{margin-left:0}
  .mgrid{grid-template-columns:1fr}
  .mgrid.all .item.feat,.mgrid.all .item.wide{grid-column:auto}
- .wide .ph{aspect-ratio:4/5}
- .ticker ul{flex-direction:column}
+ .item:not(.feat) .ph,.wide .ph{aspect-ratio:4/3}
+ .ticker ul{grid-template-columns:1fr}
+ .feat .ph{aspect-ratio:4/5}
  .btn{width:100%}
  .row2,.row3{grid-template-columns:1fr}
  .c-list li{grid-template-columns:1fr;gap:2px}
@@ -304,6 +310,7 @@ footer{background:var(--ink);color:var(--cream);padding:clamp(48px,7vw,96px) 0 v
  .form{border-radius:4px 4px 4px 56px}
 }
 @media (max-width:480px){.status{display:none}.logo{margin-right:auto}}
+@media (max-width:860px) and (max-height:520px){nav a{padding:10px 0;font-size:1.5rem}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv-on .rv{opacity:1;transform:none}}
 </style>
 </head>

@@ -2,7 +2,7 @@
 <html lang="uk">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ROAST &amp; CRUMB — крафтова кав'ярня та пекарня</title>
 <meta name="description" content="Specialty кава власного обсмаження, свіжа випічка щодня та замовлення з собою. Концептуальний демо-проєкт.">
 <meta property="og:type" content="website">
@@ -20,7 +20,7 @@
 --s1:8px;--s2:16px;--s3:24px;--s4:40px;--s5:72px;--pad:clamp(16px,4vw,48px);--ease:cubic-bezier(.3,.7,.2,1)}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--cream);color:var(--ink);font:400 16px/1.6 var(--sans);overflow-x:clip}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 16px/1.6 var(--sans);overflow-x:hidden;overflow-x:clip}
 body.lock{overflow:hidden}
 img{display:block;max-width:100%}
 a{color:inherit}
@@ -28,6 +28,7 @@ h1,h2,h3,p,figure,ul,ol,dl,dd{margin:0}
 ul,ol{padding:0;list-style:none}
 h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1}
 button,input,select{font:inherit;color:inherit}
+a,button,select,label{touch-action:manipulation;-webkit-tap-highlight-color:rgba(107,29,42,.12)}
 :focus-visible{outline:2px solid var(--burg);outline-offset:3px}
 .dark :focus-visible,footer :focus-visible{outline-color:var(--cream)}
 .wrap{max-width:1360px;margin:0 auto;padding:0 var(--pad)}
@@ -61,7 +62,8 @@ nav a:hover{background-size:100% 1.5px}
 .js .cart-btn{display:inline-flex}
 .badge{min-width:32px;height:32px;padding:0 8px;border-radius:999px;background:var(--cream);color:var(--ink);display:grid;place-items:center;font:500 13px var(--mono)}
 .badge.bump{animation:bump .4s var(--ease)}
-@keyframes bump{40%{transform:scale(1.35);background:var(--terra);color:#fff}}
+@keyframes bump{40%{transform:scale(1.2);background:var(--terra);color:#fff}}
+.nav-foot{display:none}
 .burger{display:none;width:44px;height:44px;border:1.5px solid var(--ink);border-radius:50%;background:transparent;position:relative;cursor:pointer}
 .burger span{position:absolute;left:12px;right:12px;height:2px;background:var(--ink);transition:transform .25s,opacity .25s}
 .burger span:nth-child(1){top:15px}.burger span:nth-child(2){top:21px}.burger span:nth-child(3){top:27px}
@@ -120,28 +122,27 @@ h1 em{font-style:italic;font-weight:400;color:var(--burg);margin-right:.08em}
 .mgrid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-flow:dense;gap:var(--s3)}
 .mgrid.all .item.feat{grid-column:span 2;grid-row:span 2}
 .mgrid.all .item.wide{grid-column:span 2}
-.item{display:flex;flex-direction:column;gap:12px;min-width:0;transition:opacity .35s,transform .35s var(--ease)}
+.item{display:flex;flex-direction:column;gap:12px;min-width:0;transition:opacity .2s,transform .2s var(--ease)}
 .item[hidden]{display:none}
-.item.fade{opacity:0;transform:translateY(12px)}
+.item.fade{opacity:0;transform:translateY(8px)}
 .item .ph{aspect-ratio:4/5;border-radius:4px}
-.feat .ph{flex:1;min-height:360px;aspect-ratio:auto;border-radius:999px 999px 4px 4px}
-.wide .ph{aspect-ratio:2/1}
-.item:hover .ph img{transform:scale(1.05)}
+.mgrid.all .feat .ph{flex:1;min-height:360px;aspect-ratio:auto;border-radius:999px 999px 4px 4px}
+.mgrid.all .wide .ph{aspect-ratio:2/1}
+@media (hover:hover){.item:hover .ph img{transform:scale(1.05)}.item:hover .price{transform:rotate(4deg) scale(1.06)}}
 .price{position:absolute;right:12px;bottom:12px;min-width:64px;height:64px;padding:0 8px;border-radius:50%;background:var(--burg);color:var(--cream);display:grid;place-items:center;text-align:center;font:500 15px/1.1 var(--mono);transform:rotate(-8deg);transition:transform .3s var(--ease)}
 .price small{display:block;font-size:9px;letter-spacing:.1em}
-.item:hover .price{transform:rotate(4deg) scale(1.06)}
 .flag{position:absolute;left:12px;top:12px;padding:4px 12px;border-radius:999px;background:var(--cream);color:var(--burg);font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase}
 .item .cat{color:var(--terra-d);font-weight:700}
 .item h3{font-size:1.4rem;font-weight:600;line-height:1.1;overflow-wrap:anywhere}
-.feat h3{font-size:2.2rem}
+.mgrid.all .feat h3{font-size:2.2rem}
 .item p{color:var(--muted);font-size:14.5px;line-height:1.5}
-.add{display:none;align-self:flex-start;align-items:center;gap:8px;min-height:44px;padding:0 20px 0 14px;margin-top:auto;border:1.5px solid var(--ink);border-radius:999px;background:transparent;font:600 14px var(--sans);cursor:pointer;transition:background .25s,color .25s,transform .2s}
+.add{display:none;align-self:flex-start;align-items:center;gap:8px;min-height:44px;min-width:140px;padding:0 20px 0 14px;margin-top:auto;border:1.5px solid var(--ink);border-radius:999px;background:transparent;font:600 14px var(--sans);cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
 .js .add{display:inline-flex}
-.add b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--cream);font-size:16px;line-height:1;transition:transform .3s var(--ease)}
-.add:hover{background:var(--ink);color:var(--cream)}
-.add:hover b{background:var(--cream);color:var(--ink);transform:rotate(90deg)}
-.add:active{transform:scale(.95)}
-.add.done{background:var(--burg);border-color:var(--burg);color:var(--cream)}
+.add b{display:grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--cream);font-size:16px;line-height:1;transition:background-color .2s,color .2s}
+.add:active{background:var(--paper)}
+.add.added,.add.added:active{background:var(--burg);border-color:var(--burg);color:var(--cream)}
+.add.added b{background:var(--cream);color:var(--burg)}
+@media (hover:hover){.add:hover{background:var(--ink);color:var(--cream)}.add:hover b{background:var(--cream);color:var(--ink)}.add.added:hover{background:var(--burg)}.add.added:hover b{background:var(--cream);color:var(--burg)}}
 .nojs-note{margin-top:var(--s3);color:var(--muted)}
 .js .nojs-note{display:none}
 /* brand */
@@ -226,10 +227,11 @@ footer{background:var(--ink);color:var(--cream);padding:clamp(48px,7vw,96px) 0 v
 /* drawer */
 .overlay{position:fixed;inset:0;background:rgba(43,24,16,.55);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;z-index:90}
 .overlay.show{opacity:1;visibility:visible}
-.drawer{position:fixed;top:0;right:0;bottom:0;width:min(100%,440px);background:var(--cream);z-index:100;display:flex;flex-direction:column;transform:translateX(100%);visibility:hidden;transition:transform .4s var(--ease),visibility .4s}
-.drawer.show{transform:none;visibility:visible}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(100%,440px);background:var(--cream);z-index:100;display:flex;flex-direction:column;transform:translateX(100%);visibility:hidden;transition:transform .4s var(--ease),visibility 0s .4s}
+.drawer.show{transform:none;visibility:visible;transition:transform .4s var(--ease),visibility 0s}
 .d-head{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--ink)}
-.d-head h2{font-size:1.7rem}
+.d-head{gap:12px}
+.d-head h2{font-size:clamp(1.35rem,6vw,1.7rem);min-width:0}
 .x{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);background:transparent;font-size:18px;cursor:pointer}
 .x:hover{background:var(--ink);color:var(--cream)}
 .d-body{flex:1;overflow-y:auto;padding:8px 20px}
@@ -247,13 +249,17 @@ footer{background:var(--ink);color:var(--cream);padding:clamp(48px,7vw,96px) 0 v
 .rm{justify-self:end;min-height:44px;padding:0 10px;border:0;background:none;color:var(--muted);text-decoration:underline;cursor:pointer}
 .rm:hover{color:var(--burg)}
 .d-foot{padding:16px 20px calc(16px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--ink);background:var(--paper);max-height:62vh;overflow-y:auto}
+.drawer.co .d-body{display:none}
+.drawer.co .d-foot{flex:1;max-height:none;border-top:0}
+.d-foot .btn{width:100%}
+.d-foot #fields .btn+.btn{margin-top:8px}
 .total{display:flex;justify-content:space-between;align-items:baseline;font:500 1.8rem var(--serif);margin-bottom:12px}
 .total span:last-child{font-family:var(--mono);font-size:1.2rem}
 .d-foot .fld{margin-bottom:10px}
 .d-foot .demo{margin:0 0 12px}
-.done{padding:48px 0;text-align:center}
-.done h3{font-size:2rem;margin:12px 0}
-.done p{color:var(--muted);margin-bottom:var(--s3)}
+.thanks{padding:48px 0;text-align:center}
+.thanks h3{font-size:2rem;margin:12px 0}
+.thanks p{color:var(--muted);margin-bottom:var(--s3)}
 [hidden]{display:none!important}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* reveal */
@@ -270,10 +276,12 @@ footer{background:var(--ink);color:var(--cream);padding:clamp(48px,7vw,96px) 0 v
  .burger{display:block}
  .bar{gap:12px}
  .status{margin-right:auto}
- nav{position:fixed;inset:65px 0 0;background:var(--cream);padding:var(--s3) var(--pad) calc(var(--s3) + env(safe-area-inset-bottom,0px));overflow-y:auto;overscroll-behavior:contain;transform:translateX(100%);visibility:hidden;transition:transform .35s var(--ease),visibility .35s;z-index:40}
- nav.open{transform:none;visibility:visible}
+ nav{position:fixed;inset:65px 0 0;background:var(--cream);padding:var(--s3) var(--pad) calc(var(--s3) + env(safe-area-inset-bottom,0px));overflow-y:auto;overscroll-behavior:contain;transform:translateY(-12px);opacity:0;visibility:hidden;transition:transform .3s var(--ease),opacity .25s,visibility 0s .3s;z-index:40}
+ nav.open{transform:none;opacity:1;visibility:visible;transition:transform .3s var(--ease),opacity .25s,visibility 0s}
  nav ul{flex-direction:column;gap:0}
  nav a{display:block;padding:18px 0;font:300 2.2rem var(--serif);background:none;border-bottom:1px solid var(--line)}
+ .nav-foot{display:flex;flex-direction:column;gap:6px;margin-top:var(--s4);padding-top:var(--s3);color:var(--muted)}
+ nav .nav-foot a{padding:6px 0;border:0;font:600 1.25rem var(--sans);color:var(--burg)}
  .hero-bot,.brand-h,.c-grid{grid-template-columns:1fr}
  .hero-cta{justify-content:flex-start}
  .ticker ul{display:grid;grid-template-columns:1fr 1fr}
@@ -287,7 +295,7 @@ footer{background:var(--ink);color:var(--cream);padding:clamp(48px,7vw,96px) 0 v
 @media (max-width:700px){
  .mgrid{grid-template-columns:repeat(2,1fr)}
  .mgrid.all .item.feat{grid-row:span 1}
- .feat .ph{min-height:0;aspect-ratio:1}
+ .mgrid.all .feat .ph{min-height:0;aspect-ratio:1;flex:none}
 }
 @media (max-width:560px){
  .status{font-size:11px}
@@ -299,9 +307,9 @@ footer{background:var(--ink);color:var(--cream);padding:clamp(48px,7vw,96px) 0 v
  h1 .l2{margin-left:0}
  .mgrid{grid-template-columns:1fr}
  .mgrid.all .item.feat,.mgrid.all .item.wide{grid-column:auto}
- .item:not(.feat) .ph,.wide .ph{aspect-ratio:4/3}
+ .mgrid .item .ph,.mgrid.all .wide .ph{aspect-ratio:4/3}
  .ticker ul{grid-template-columns:1fr}
- .feat .ph{aspect-ratio:4/5}
+ .mgrid.all .feat .ph{aspect-ratio:4/5}
  .btn{width:100%}
  .row2,.row3{grid-template-columns:1fr}
  .c-list li{grid-template-columns:1fr;gap:2px}
@@ -329,6 +337,7 @@ footer{background:var(--ink);color:var(--cream);padding:clamp(48px,7vw,96px) 0 v
     <li><a href="#reviews">Атмосфера</a></li>
     <li><a href="#contacts">Контакти</a></li>
    </ul>
+   <div class="nav-foot"><a href="tel:+380975554433">+38 (097) 555-44-33</a><span class="mono">Пн–Пт 08–21, Сб–Нд 09–22</span></div>
   </nav>
   <button class="cart-btn" id="openCart" aria-haspopup="dialog" aria-label="Відкрити кошик"><span class="lbl">Кошик</span><span class="badge" id="count" aria-hidden="true">0</span></button>
   <button class="burger" id="burger" aria-label="Відкрити меню" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
@@ -389,7 +398,7 @@ footer{background:var(--ink);color:var(--cream);padding:clamp(48px,7vw,96px) 0 v
     <button class="tab" type="button" data-filter="breakfast" aria-pressed="false">Сніданки</button>
    </div>
   </div>
-  <div class="mgrid all" id="menuGrid">
+  <div class="mgrid all" id="menuGrid" data-f="all">
    <article class="item feat" data-id="4" data-cat="bakery" data-name="Мигдалевий круасан" data-price="95"><div class="ph" data-alt="Мигдалевий круасан"><img loading="lazy" decoding="async" width="800" height="1000" src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=900&q=70" alt="Золотистий мигдалевий круасан на тарілці"><span class="flag">Щойно з печі</span><span class="price">95<small>грн</small></span></div><span class="cat mono">Свіжа випічка</span><h3>Мигдалевий круасан</h3><p>Листкове тісто на фермерському маслі з мигдалевим кремом • 140 г</p><button class="add" type="button"><b aria-hidden="true">+</b>Додати</button></article>
    <article class="item" data-id="1" data-cat="drinks" data-name="Флет Вайт" data-price="85"><div class="ph" data-alt="Флет вайт"><img loading="lazy" decoding="async" width="600" height="750" src="https://images.unsplash.com/photo-1577968897966-3d4325b36b61?auto=format&fit=crop&w=600&q=70" alt="Флет вайт з малюнком на молочній піні"><span class="flag">Хіт продажу</span><span class="price">85<small>грн</small></span></div><span class="cat mono">Кава та напої</span><h3>Флет Вайт</h3><p>Подвійний еспресо з ніжною молочною пінкою • 250 мл</p><button class="add" type="button"><b aria-hidden="true">+</b>Додати</button></article>
    <article class="item" data-id="2" data-cat="drinks" data-name="Айс Лате Солона Карамель" data-price="105"><div class="ph" data-alt="Айс лате"><img loading="lazy" decoding="async" width="600" height="750" src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=600&q=70" alt="Айс лате з карамеллю у високій склянці"><span class="flag">Сезонне</span><span class="price">105<small>грн</small></span></div><span class="cat mono">Кава та напої</span><h3>Айс Лате Солона Карамель</h3><p>Освіжаючий кавовий напій з домашньою карамеллю • 350 мл</p><button class="add" type="button"><b aria-hidden="true">+</b>Додати</button></article>
@@ -477,14 +486,18 @@ footer{background:var(--ink);color:var(--cream);padding:clamp(48px,7vw,96px) 0 v
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle">
  <div class="d-head"><h2 id="dTitle">Замовлення з собою</h2><button class="x" id="closeCart" type="button" aria-label="Закрити кошик">✕</button></div>
  <div class="d-body" id="cartBody"></div>
- <div class="done" id="done" hidden style="padding:24px"><svg class="bean" style="width:48px;height:48px;color:var(--burg)" aria-hidden="true"><use href="#bean"/></svg><h3>Демо-замовлення оформлено</h3><p id="doneTxt"></p><button class="btn btn-fill" id="doneBtn" type="button">Повернутися до меню</button></div>
+ <div class="thanks" id="done" hidden style="padding:24px"><svg class="bean" style="width:48px;height:48px;color:var(--burg)" aria-hidden="true"><use href="#bean"/></svg><h3>Демо-замовлення оформлено</h3><p id="doneTxt"></p><button class="btn btn-fill" id="doneBtn" type="button">Повернутися до меню</button></div>
  <form class="d-foot" id="orderForm" novalidate>
   <div class="total"><span>Разом</span><span id="total">0 грн</span></div>
-  <span class="demo mono">Демо: замовлення нікуди не надсилається</span>
-  <div class="fld"><label for="on">Ім'я</label><input id="on" type="text" autocomplete="name" aria-describedby="on-m"><span class="msg" id="on-m"></span></div>
-  <div class="fld"><label for="op">Телефон</label><input id="op" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="op-m"><span class="msg" id="op-m"></span></div>
-  <div class="fld"><label for="ot">Час отримання</label><select id="ot"><option>Через 15 хв</option><option>Через 30 хв</option><option>Через 1 годину</option></select></div>
-  <button class="btn btn-fill" type="submit">Оформити демо-замовлення</button>
+  <button class="btn btn-fill" id="toCheckout" type="button">Оформити замовлення</button>
+  <div id="fields" hidden>
+   <span class="demo mono">Демо: замовлення нікуди не надсилається</span>
+   <div class="fld"><label for="on">Ім'я</label><input id="on" type="text" autocomplete="name" aria-describedby="on-m"><span class="msg" id="on-m"></span></div>
+   <div class="fld"><label for="op">Телефон</label><input id="op" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="op-m"><span class="msg" id="op-m"></span></div>
+   <div class="fld"><label for="ot">Час отримання</label><select id="ot"><option>Через 15 хв</option><option>Через 30 хв</option><option>Через 1 годину</option></select></div>
+   <button class="btn btn-fill" type="submit">Підтвердити демо-замовлення</button>
+   <button class="btn btn-line" id="backCart" type="button">Повернутися до кошика</button>
+  </div>
  </form>
 </aside>
 <div id="live" class="mono" style="position:absolute;left:-9999px" aria-live="polite"></div>
@@ -523,16 +536,22 @@ function pad(n){return (n<10?'0':'')+n}
 })();
 /* filter */
 var grid=$('#menuGrid');
+var ft=0;
 on('#tabs','click',function(e){
  var b=e.target.closest('.tab');if(!b)return;
+ var f=b.dataset.filter;
  $$('.tab').forEach(function(t){t.setAttribute('aria-pressed',t===b)});
- var f=b.dataset.filter;grid.classList.toggle('all',f==='all');
- var n=0;
- $$('.item',grid).forEach(function(it){
-  var show=f==='all'||it.dataset.cat===f;it.hidden=!show;
-  if(show){n++;it.classList.add('fade');requestAnimationFrame(function(){requestAnimationFrame(function(){it.classList.remove('fade')})})}
- });
- say('Показано позицій: '+n);
+ if(grid.dataset.f===f)return;
+ grid.dataset.f=f;clearTimeout(ft);
+ var all=$$('.item',grid);
+ all.forEach(function(it){if(!it.hidden)it.classList.add('fade')});
+ ft=setTimeout(function(){
+  var n=0;grid.classList.toggle('all',f==='all');
+  all.forEach(function(it){var show=f==='all'||it.dataset.cat===f;it.hidden=!show;if(show){n++;it.classList.add('fade')}});
+  void grid.offsetWidth;
+  requestAnimationFrame(function(){all.forEach(function(it){it.classList.remove('fade')})});
+  say('Показано позицій: '+n);
+ },RM.matches?0:180);
 });
 /* cart */
 function totals(){var n=0,s=0;Object.keys(cart).forEach(function(k){n+=cart[k];s+=cart[k]*items[k].price});return {n:n,s:s}}
@@ -540,7 +559,7 @@ function render(last){
  var t=totals(),ids=Object.keys(cart),body=$('#cartBody'),form=$('#orderForm');
  $('#count').textContent=t.n;$('#total').textContent=t.s+' грн';
  $('#openCart').setAttribute('aria-label','Відкрити кошик, позицій: '+t.n);
- form.hidden=!ids.length;
+ form.hidden=!ids.length;if(!ids.length)setCo(false);
  if(!ids.length){body.innerHTML='<div class="empty"><b>Кошик порожній</b>Додайте щось смачне з меню.</div>';return}
  body.innerHTML='<ul>'+ids.map(function(k){var p=items[k],q=cart[k];
   return '<li class="ln"><div><b>'+esc(p.name)+'</b><small>'+p.price+' грн</small></div><strong>'+(p.price*q)+' грн</strong>'+
@@ -553,8 +572,8 @@ grid.addEventListener('click',function(e){
  if((cart[id]||0)>=MAX){say('Максимум '+MAX+' шт. однієї позиції');return}
  cart[id]=(cart[id]||0)+1;save();render(id);
  var c=$('#count');c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump');
- b.classList.add('done');b.lastChild.textContent='Додано';clearTimeout(b._t);
- b._t=setTimeout(function(){b.classList.remove('done');b.lastChild.textContent='Додати'},1100);
+ b.classList.add('added');b.firstChild.textContent='✓';b.lastChild.textContent='Додано';clearTimeout(b._t);
+ b._t=setTimeout(function(){b.classList.remove('added');b.firstChild.textContent='+';b.lastChild.textContent='Додати'},1100);
  say(items[id].name+' додано до кошика. Усього: '+totals().n);
 });
 on('#cartBody','click',function(e){
@@ -574,7 +593,7 @@ var drawer=$('#drawer'),overlay=$('#overlay'),lastFocus=null,shell=['header','ma
 function lock(){document.body.classList.toggle('lock',drawer.classList.contains('show')||$('#nav').classList.contains('open'))}
 function openCart(){
  closeNav();lastFocus=document.activeElement;
- $('#done').hidden=true;$('#cartBody').hidden=false;render();
+ $('#done').hidden=true;$('#cartBody').hidden=false;setCo(false);render();
  drawer.classList.add('show');overlay.classList.add('show');
  shell.forEach(function(s){var el=$(s);if(el)el.inert=true});lock();$('#closeCart').focus();
 }
@@ -596,6 +615,9 @@ drawer.addEventListener('keydown',function(e){
  if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}
  else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}
 });
+function setCo(v){drawer.classList.toggle('co',v);var f=$('#fields'),t=$('#toCheckout');if(f)f.hidden=!v;if(t)t.hidden=v}
+on('#toCheckout','click',function(){if(!totals().n)return;setCo(true);var i=$('#on');if(i)i.focus()});
+on('#backCart','click',function(){setCo(false);var t=$('#toCheckout');if(t)t.focus()});
 /* nav */
 var nav=$('#nav'),burger=$('#burger');
 function setBg(v){['main','footer'].forEach(function(t){var el=$(t);if(el)el.inert=v})}
@@ -641,7 +663,7 @@ on('#orderForm','submit',function(e){
  var sum=totals().s;
  $('#doneTxt').textContent=n.trim()+', сума '+sum+' грн, отримання: '+$('#ot').value.toLowerCase()+'. Це демо: замовлення нікуди не надіслане, і нічого готувати ніхто не почав.';
  cart={};save();render();
- $('#cartBody').hidden=true;this.hidden=true;$('#done').hidden=false;
+ setCo(false);$('#cartBody').hidden=true;this.hidden=true;$('#done').hidden=false;
  $('#on').value='';$('#op').value='';$('#doneBtn').focus();
 });
 render();
